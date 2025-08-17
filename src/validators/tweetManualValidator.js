@@ -1,3 +1,7 @@
+import { StatusCodes } from "http-status-codes";
+import mongoose from "mongoose";
+import { success } from "zod/v4";
+
 export const createTweetManualValidator = (req, res, next) => {
     if(!req.body.tweet) {
         return res.status(400).json({
@@ -13,4 +17,17 @@ export const createTweetManualValidator = (req, res, next) => {
     }
 
     next();
+
 };
+export const getTweetByIdManualValidator= (req,res,next) =>{
+    const isValidId = mongoose.Types.ObjectId.isValid(req.params.id);
+    if(!isValidId)
+    {
+        return res.status(StatusCodes.BAD_REQUEST).json({
+            error: 'Invalid tweet id',
+            success: false
+        });
+
+    }
+    next();
+}

@@ -1,9 +1,9 @@
 import mongoose from "mongoose";
-import { MONGO_URL } from "./serverConfig.js";
+import { env } from "./serverConfig.js";
 
 export default async function connectDB() {
     try{
-        await mongoose.connect(MONGO_URL);
+        await mongoose.connect(env.MONGO_URI);
         console.log("connected to MongoDB");
         
     }   catch(error)

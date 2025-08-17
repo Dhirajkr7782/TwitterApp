@@ -1,13 +1,17 @@
 import dotenv  from 'dotenv';
+import z from 'zod';
 dotenv.config();
-export const PORT = process.env.PORT || 3000;
 
-export const MONGO_URL = process.env.MONGO_URL; //define a mongo_url variable
 
-export const AWS_SECRET_ACCESS_KEY = process.env.AWS_SECRET_ACCESS_KEY;
+const envSchema = z.object({
+    PORT: z.string().default('5000'),
+    MONGO_URI: z.string().url(),
+    JWT_SECRET: z.string().default('your_jwt_secret_key'),
+})
 
-export const AWS_REGION= process.env.AWS_REGION;
-
-export const AWS_ACCESS_KEY_ID = process.env.AWS_ACCESS_KEY_ID;
-
-export const AWS_BUCKET_NAME = process.env.AWS_BUCKET_NAME;
+const parsedEnv = envSchema.safeParse(process.env);
+if (!parsedEnv.success) {
+    console.error('Invalid environment variables:', parsedEnv.error.format());
+    process.exit(1);
+}
+export const  env = parsedEnv.data;
